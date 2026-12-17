@@ -121,6 +121,11 @@ select {
   background: var(--mv-paper);
 }
 
+/* Light, desaturated look for OpenStreetMap tiles (similar to CARTO light_all) */
+.mv-light-tiles {
+  filter: grayscale(1) brightness(1.08) contrast(0.85);
+}
+
 .leaflet-control-attribution {
   border-top: 2px solid var(--mv-black);
   border-left: 2px solid var(--mv-black);

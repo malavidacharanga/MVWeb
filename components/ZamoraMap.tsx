@@ -54,14 +54,14 @@ export function ZamoraMap({ events }: ZamoraMapProps) {
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
 
-      L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-        {
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          maxZoom: 19
-        }
-      ).addTo(map);
+      // CARTO basemaps now require an API key (tiles showed "API KEY REQUIRED").
+      // Use OpenStreetMap tiles, desaturated via CSS for a light look.
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19,
+        className: "mv-light-tiles"
+      }).addTo(map);
 
       const markerIcon = createMarkerIcon(L);
 
